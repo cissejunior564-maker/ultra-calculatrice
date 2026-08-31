@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultra Calculatrice</title>
+<style>
+  body { background-color: #1e1e1e; margin: 0; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  .calc { width: 320px; padding: 15px; }
+  #ecran { width: 100%; box-sizing: border-box; text-align: right; font-size: 40px; padding: 20px 15px; background-color: #000; color: white; border: none; border-radius: 10px; margin-bottom: 10px; }
+  .grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button { padding: 20px; font-size: 22px; border: none; border-radius: 10px; background-color: #333; color: white; cursor: pointer; }
+  button.op { background-color: #f39c12; }
+  button.egal { background-color: #27ae60; grid-column: span 2; }
+  button.clear { background-color: #e74c3c; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <input type="text" id="ecran" readonly value="0">
+  <div class="grille">
+    <button class="clear" onclick="effacer()">C</button>
+    <button onclick="ajouter('(')">(</button>
+    <button onclick="ajouter(')')">)</button>
+    <button class="op" onclick="ajouter('/')">÷</button>
+
+    <button onclick="ajouter('7')">7</button>
+    <button onclick="ajouter('8')">8</button>
+    <button onclick="ajouter('9')">9</button>
+    <button class="op" onclick="ajouter('*')">×</button>
+
+    <button onclick="ajouter('4')">4</button>
+    <button onclick="ajouter('5')">5</button>
+    <button onclick="ajouter('6')">6</button>
+    <button class="op" onclick="ajouter('-')">−</button>
+
+    <button onclick="ajouter('1')">1</button>
+    <button onclick="ajouter('2')">2</button>
+    <button onclick="ajouter('3')">3</button>
+    <button class="op" onclick="ajouter('+')">+</button>
+
+    <button onclick="ajouter('0')">0</button>
+    <button onclick="ajouter('.')">.</button>
+    <button class="egal" onclick="calculer()">=</button>
+  </div>
+</div>
+
+<script>
+let expression = "";
+function ajouter(val) {
+  expression += val;
+  document.getElementById("ecran").value = expression;
+}
+function effacer() {
+  expression = "";
+  document.getElementById("ecran").value = "0";
+}
+function calculer() {
+  try {
+    const resultat = eval(expression);
+    document.getElementById("ecran").value = resultat;
+    expression = String(resultat);
+  } catch (e) {
+    document.getElementById("ecran").value = "Erreur";
+    expression = "";
+  }
+}
+</script>
+</body>
+</html>
